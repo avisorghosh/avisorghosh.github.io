@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Avisor Ghosh — Portfolio</title>
+  <meta name="description" content="Portfolio of projects by Avisor Ghosh: integration, BI, software engineering, and cosmology-inspired ideas." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect width='100%25' height='100%25' rx='24' fill='%230b5'%3E%3C/rect%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='system-ui,Segoe UI,Roboto' font-size='72' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #14161c;
+      --text: #e6e8ee;
+      --muted: #a9afbd;
+      --brand: #42e6a4;
+      --brand-2: #63a4ff;
+      --ring: color-mix(in oklch, var(--brand) 40%, white);
+      --card: #171923;
+      --border: #262a36;
+      --shadow: 0 10px 24px rgba(0,0,0,.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --gap: clamp(16px, 2vw, 24px);
+      --grid-min: 280px;
+      --container: min(1150px, 92vw);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --panel: #ffffff;
+        --text: #111317;
+        --muted: #5a6273;
+        --card: #fff;
+        --border: #e6e8f0;
+        --shadow: 0 10px 24px rgba(15,23,42,.08);
+      }
+    }
+    [data-theme="light"] {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --text: #111317;
+      --muted: #5a6273;
+      --card: #fff;
+      --border: #e6e8f0;
+      --shadow: 0 10px 24px rgba(15,23,42,.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0c10;
+      --panel: #14161c;
+      --text: #e6e8ee;
+      --muted: #a9afbd;
+      --card: #171923;
+      --border: #262a36;
+      --shadow: 0 10px 24px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 600px at 70% -10%, color-mix(in oklch, var(--brand) 25%, transparent) 0%, transparent 60%) , var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: color-mix(in oklch, var(--brand-2) 80%, white); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: var(--container); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: color-mix(in oklch, var(--panel) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 12px 0; gap: 8px;
+    }
+    .brand {
+      font-weight: 700; letter-spacing: .3px;
+    }
+    .nav-center { justify-self: center; display: flex; gap: 18px; }
+    .nav a { opacity: .9; }
+    .nav-right { justify-self: end; display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      padding: 10px 14px; border-radius: var(--radius-xs); cursor: pointer; text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover { border-color: color-mix(in oklch, var(--border) 60%, var(--brand)); }
+    .btn-ghost { background: transparent; box-shadow: none; }
+    .btn-primary { background: linear-gradient(180deg, color-mix(in oklch, var(--brand) 40%, transparent), color-mix(in oklch, var(--brand) 15%, var(--panel))); border-color: color-mix(in oklch, var(--brand) 60%, var(--border)); }
+    .hero {
+      padding: clamp(36px, 6vw, 72px) 0 8px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(20px, 5vw, 48px); align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .badge {
+      display: inline-flex; gap: 8px; align-items: center;
+      border: 1px dashed var(--border); padding: 6px 10px; border-radius: 999px; font-size: 13px; color: var(--muted);
+      background: color-mix(in oklch, var(--panel) 80%, transparent);
+    }
+    .headline {
+      font-size: clamp(28px, 5.2vw, 48px); line-height: 1.15; margin: 14px 0 10px; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .subhead { font-size: clamp(16px, 2.2vw, 18px); color: var(--muted); max-width: 60ch; }
+    .hero-cta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: clamp(16px, 2.4vw, 24px);
+    }
+    .kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+    .kpi strong { font-size: 22px; display: block; }
+    section { padding: 26px 0; }
+    .section-title { font-size: 22px; font-weight: 700; margin: 0 0 14px; }
+    .filters {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px;
+    }
+    .chip {
+      display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--card); cursor: pointer; font-size: 14px; color: var(--muted);
+    }
+    .chip[aria-pressed="true"] { color: var(--text); border-color: color-mix(in oklch, var(--brand) 60%, var(--border)); }
+    .search {
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px;
+      padding: 10px 14px; outline: none; min-width: 240px;
+    }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr)); gap: var(--gap); margin-top: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: clip; display: grid; grid-template-rows: auto 1fr auto; min-height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--border) 60%, var(--brand)); box-shadow: var(--shadow); }
+    .thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, color-mix(in oklch, var(--brand) 25%, transparent), transparent), linear-gradient(90deg, color-mix(in oklch, var(--brand-2) 25%, transparent), transparent); display: grid; place-items: center; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px 16px 10px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
+    }
+    .links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 14px; }
+    footer { padding: 36px 0 60px; color: var(--muted); }
+    /* Modal */
+    dialog {
+      border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); color: var(--text);
+      width: min(900px, 92vw); box-shadow: var(--shadow); padding: 0;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.4); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 16px 18px 22px; }
+    .close { background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; color: var(--muted); cursor: pointer; }
+    /* Accessibility focus ring */
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+    /* Utilities */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .rows { display: grid; gap: 10px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    code, pre { font-family: var(--mono); font-size: 13px; }
+  </style>
+  <!-- Structured Data (helps SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Pranshu Singh Raghuvansh",
+    "jobTitle":"Technology Consultant & CTO",
+    "alumniOf":"Texas Christian University",
+    "url":"https://example.com",
+    "sameAs":["https://github.com/yourgithub","https://www.linkedin.com/in/yourlinkedin"],
+    "knowsAbout":["Integration","Business Intelligence","Software Development","Project Management","Cosmology"]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Pranshu <span class="muted">/ Portfolio</span></div>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="btn btn-ghost" id="theme-toggle" aria-label="Toggle theme">🌓 Theme</button>
+        <a class="btn btn-primary" href="#contact">Let’s talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Available for collaborations • Integration · BI · Software</span>
+          <h1 class="headline">I build robust data & integration systems—and delightful developer experiences.</h1>
+          <p class="subhead">CTO-turned-consultant focused on integration, BI, and product delivery. I turn 1-line ideas into production-ready MVPs. Cosmology nerd at heart.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn" href="#about">About Me</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Years in Tech</span><strong>7+</strong></div>
+            <div class="kpi"><span class="muted">MVPs Shipped</span><strong>20+</strong></div>
+            <div class="kpi"><span class="muted">Teams Led</span><strong>10+</strong></div>
+          </div>
+          <div class="rows" style="margin-top:10px">
+            <div class="row"><span class="muted">Current:</span><span>Tech Consultant @ EY (Delhi)</span></div>
+            <div class="row"><span class="muted">Focus:</span><span>Integration · BI · SDLC · PM</span></div>
+            <div class="row"><span class="muted">Fun:</span><span>Cosmology & the “shrinking observer” idea</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <div class="filters" role="toolbar" aria-label="Project filters">
+        <input id="search" class="search" type="search" placeholder="Search projects (e.g. ETL, React, Cosmos)..." aria-label="Search projects" />
+        <div id="chip-row" class="filters"></div>
+        <button id="clear-filters" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+      <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+      <p class="muted" id="empty-state" style="display:none">No projects match your filters.</p>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="panel">
+        <p>I’m Pranshu, a technology consultant with a BS in Mathematics, Physics & Astronomy (TCU) and an MBA in Business & Data Analytics. I’ve led ideation, design, and development for startups and enterprises—shipping MVPs and turning ambiguous problem statements into concrete, scalable software.</p>
+        <p>Outside work, I explore cosmology. Ask me about my “shrinking observer” angle on Hubble flow, time, and GR.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="panel">
+        <div class="row">
+          <a class="btn" href="mailto:you@example.com">Email</a>
+          <a class="btn" href="https://github.com/yourgithub" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/yourlinkedin" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" href="https://twitter.com/yourhandle" target="_blank" rel="noreferrer">Twitter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="row">
+      <span>© <span id="year"></span> Pranshu Singh Raghuvansh</span>
+      <span class="muted">Built with vanilla HTML/CSS/JS.</span>
+    </div>
+  </footer>
+
+  <!-- Project details modal -->
+  <dialog id="modal" aria-label="Project details">
+    <div class="modal-head">
+      <strong id="modal-title">Project</strong>
+      <button class="close" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <!-- ====== Project Data (EDIT HERE) ====== -->
+  <script type="application/json" id="projects-data">
+  [
+    {
+      "id": "etl-pipeline",
+      "title": "Streaming ETL for BI (Kafka → dbt → Snowflake)",
+      "year": 2025,
+      "summary": "Real-time integration pipeline with exactly-once semantics, warehouse modeling, and metric layer.",
+      "description": "Designed a low-latency ingestion path (Kafka) with schema evolution, transformed with dbt Core and scheduled runs, then modeled marts in Snowflake. Introduced a metrics layer for consistent BI across Looker/PowerBI. Reduced data latency from hours to minutes.",
+      "tags": ["ETL","Kafka","dbt","Snowflake","Looker","PowerBI"],
+      "image": "",
+      "links": {
+        "demo": "",
+        "repo": "https://github.com/yourgithub/etl-pipeline"
+      }
+    },
+    {
+      "id": "mvp-studio",
+      "title": "MVP Studio: Idea → MVP in 6 Weeks",
+      "year": 2024,
+      "summary": "Playbook and scaffolding that turns one-line ideas into production-ready MVPs.",
+      "description": "Led cross-functional squads through discovery, lean UX, and rapid prototyping. CI/CD with GitHub Actions, IaC with Terraform. Outcome: 7 MVPs shipped, 3 raised seed funding.",
+      "tags": ["Product","Design","DevOps","Terraform","CI/CD","React","Node"],
+      "image": "",
+      "links": {
+        "demo": "https://example.com/mvp",
+        "repo": ""
+      }
+    },
+    {
+      "id": "cosmo-sim",
+      "title": "Toy Cosmology Simulator",
+      "year": 2023,
+      "summary": "Interactive model to play with expansion parameters and ‘shrinking observer’ intuition.",
+      "description": "Built an educational playground to visualize scale factor evolution and perceived redshift under alternative frames. Great for talks and teaching.",
+      "tags": ["Cosmology","Simulation","Svelte","D3"],
+      "image": "",
+      "links": {
+        "demo": "https://example.com/cosmo-sim",
+        "repo": "https://github.com/yourgithub/cosmo-sim"
+      }
+    }
+  ]
+  </script>
+
+  <!-- ====== JS: rendering, filters, theme, modal ====== -->
+  <script>
+    // Utility: safe element creation
+    const el = (tag, attrs = {}, children = []) => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") node.className = v;
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+        else if (v !== null && v !== undefined) node.setAttribute(k, v);
+      }
+      for (const c of (Array.isArray(children) ? children : [children])) {
+        if (c === null || c === undefined) continue;
+        node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      }
+      return node;
+    };
+
+    // Theme toggle (respects system preference; persists choice)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    themeToggle?.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Data load
+    /** @type {Array} */
+    let PROJECTS = [];
+    try {
+      PROJECTS = JSON.parse(document.getElementById('projects-data').textContent);
+    } catch (e) {
+      console.error('Failed to parse projects JSON', e);
+    }
+
+    // Derived tag set
+    const allTags = Array.from(new Set(PROJECTS.flatMap(p => p.tags))).sort((a,b)=>a.localeCompare(b));
+
+    // State
+    const state = {
+      q: "",
+      tags: new Set(), // active tag filters
+      sort: "year-desc" // reserved for future ui
+    };
+
+    const $grid = document.getElementById('projects-grid');
+    const $empty = document.getElementById('empty-state');
+    const $chipRow = document.getElementById('chip-row');
+
+    // Render filter chips
+    const renderChips = () => {
+      $chipRow.innerHTML = "";
+      for (const t of allTags) {
+        const btn = el('button', {
+          class: 'chip',
+          role: 'switch',
+          'aria-pressed': state.tags.has(t) ? 'true' : 'false',
+          onclick: () => {
+            state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
+            btn.setAttribute('aria-pressed', state.tags.has(t) ? 'true' : 'false');
+            render();
+          }
+        }, [t]);
+        $chipRow.appendChild(btn);
+      }
+    };
+
+    // Placeholder thumbnail (SVG) when no image
+    const placeholderSVG = (title) => {
+      const txt = encodeURIComponent((title || 'Project').slice(0, 22));
+      const bg1 = encodeURIComponent("#1f2937");
+      const bg2 = encodeURIComponent("#0ea5e9");
+      return `data:image/svg+xml,` +
+        encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'>
+          <defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='${bg2}'/><stop offset='1' stop-color='${bg1}'/></linearGradient></defs>
+          <rect width='800' height='450' fill='url(%23g)'/>
+          <text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Segoe UI,Roboto,Arial' font-size='42' font-weight='700'>${txt}</text>
+        </svg>`);
+    };
+
+    // Render projects
+    const render = () => {
+      const q = state.q.trim().toLowerCase();
+      const activeTags = state.tags;
+      const filtered = PROJECTS.filter(p => {
+        const matchesQ = !q || (p.title + ' ' + p.summary + ' ' + p.description + ' ' + (p.tags||[]).join(' ')).toLowerCase().includes(q);
+        const matchesTags = activeTags.size === 0 || (p.tags || []).some(t => activeTags.has(t));
+        return matchesQ && matchesTags;
+      }).sort((a,b) => (b.year||0) - (a.year||0));
+
+      $grid.innerHTML = "";
+      if (filtered.length === 0) {
+        $empty.style.display = 'block';
+        return;
+      }
+      $empty.style.display = 'none';
+
+      for (const p of filtered) {
+        const imgSrc = p.image || placeholderSVG(p.title);
+        const card = el('article', { class: 'card', tabindex: "0", role:"article", 'aria-labelledby': `${p.id}-title` }, [
+          el('div', { class: 'thumb' }, [
+            el('img', { src: imgSrc, alt: p.title })
+          ]),
+          el('div', { class: 'card-body' }, [
+            el('h3', { id: `${p.id}-title`, style: 'margin:6px 0 6px;font-size:18px' }, p.title),
+            el('p', { class: 'muted', style: 'margin:0' }, String(p.year || "")),
+            el('p', {}, p.summary || ""),
+            el('div', { class: 'tags' }, (p.tags||[]).slice(0,6).map(t => el('span', { class:'tag' }, t)))
+          ]),
+          el('div', { class: 'card-foot' }, [
+            el('div', { class:'links' }, [
+              p.links?.demo ? el('a', { href: p.links.demo, target: "_blank", rel: "noreferrer" }, 'Live Demo') : null,
+              p.links?.repo ? el('a', { href: p.links.repo, target: "_blank", rel: "noreferrer" }, 'Source') : null
+            ]),
+            el('button', { class: 'btn btn-ghost', onclick: () => openModal(p) }, 'Details')
+          ])
+        ]);
+        // Also open details on Enter
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') openModal(p);
+        });
+        $grid.appendChild(card);
+      }
+    };
+
+    // Modal logic
+    const $modal = document.getElementById('modal');
+    const $modalTitle = document.getElementById('modal-title');
+    const $modalBody = document.getElementById('modal-body');
+    const $modalClose = document.getElementById('modal-close');
+
+    const openModal = (p) => {
+      $modalTitle.textContent = p.title;
+      $modalBody.innerHTML = "";
+      const info = el('div', { class:'rows' }, [
+        el('p', {}, p.description || p.summary || ''),
+        el('p', { class:'muted' }, `Year: ${p.year || '—'}`),
+        el('div', { class:'tags' }, (p.tags||[]).map(t => el('span', { class:'tag' }, t))),
+        (p.links?.demo || p.links?.repo) ? el('p', {}, [
+          p.links?.demo ? el('a', { href: p.links.demo, target: "_blank", rel: "noreferrer" }, 'Live Demo') : '',
+          p.links?.demo && p.links?.repo ? ' · ' : '',
+          p.links?.repo ? el('a', { href: p.links.repo, target: "_blank", rel: "noreferrer" }, 'Source') : ''
+        ]) : ''
+      ]);
+      $modalBody.appendChild(info);
+      if (typeof $modal.showModal === 'function') {
+        $modal.showModal();
+      } else {
+        // Fallback for older browsers
+        $modal.setAttribute('open', '');
+      }
+      // focus close for a11y
+      $modalClose.focus();
+    };
+
+    $modalClose?.addEventListener('click', () => $modal.close());
+    $modal?.addEventListener('close', () => {
+      // restore focus to main heading for screen readers
+      document.getElementById('projects-title').focus?.();
+    });
+
+    // Search
+    document.getElementById('search')?.addEventListener('input', (e) => {
+      state.q = e.target.value;
+      render();
+    });
+
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
+      state.q = "";
+      state.tags.clear();
+      document.getElementById('search').value = "";
+      renderChips(); // resets aria-pressed
+      render();
+    });
+
+    // Init
+    renderChips();
+    render();
+  </script>
+
+  <!--
+    ====== HOW TO USE ======
+    1) Replace your contact links in the Contact section.
+    2) Edit the <script id="projects-data"> JSON block:
+       - id: unique slug (for a11y and URL anchors later if you wish)
+       - title: project name
+       - year: number (used for sorting)
+       - summary: one-liner shown on card
+       - description: longer text shown in modal
+       - tags: ["ETL","React",...]
+       - image: URL (optional). Leave blank to get an automatic SVG placeholder.
+       - links: { demo: "https://...", repo: "https://..." } (both optional)
+    3) Optional: host on GitHub Pages / Vercel. No build step required.
+    4) You can add a custom domain and analytics later; this is dependency-free.
+
+    ====== LICENSE ======
+    MIT License — you’re free to use, modify, and publish. Attribution appreciated but not required.
+  -->
+</body>
+</html>
